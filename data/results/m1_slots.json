@@ -1,0 +1,414 @@
+{
+  "meta": {
+    "measure": "m1_slots",
+    "generated_utc": "2026-11-30T13:58:37+00:00",
+    "seed": 20261130,
+    "code_revision": "f3d9970",
+    "transcriber": "H",
+    "units": [
+      "P"
+    ],
+    "table": "SlotAlphabet.java (v4j, Zattera) — table exacte, non reconstituée"
+  },
+  "voynich": {
+    "n_tokens": 34032,
+    "n_unreadable_slot": 378,
+    "regular_pct": 83.095322,
+    "separable_pct": 13.043606,
+    "unstructured_pct": 3.861072,
+    "conform_pct": 96.138928,
+    "conform_ci95": [
+      95.763423,
+      96.494485
+    ]
+  },
+  "voynich_all_text_units": {
+    "n_tokens": 36289,
+    "n_unreadable_slot": 446,
+    "regular_pct": 82.151616,
+    "separable_pct": 13.58814,
+    "unstructured_pct": 4.260244,
+    "conform_pct": 95.739756
+  },
+  "voynich_types": {
+    "n_tokens": 6765,
+    "n_unreadable_slot": 304,
+    "regular_pct": 45.957132,
+    "separable_pct": 40.946046,
+    "unstructured_pct": 13.096822,
+    "conform_pct": 86.903178
+  },
+  "other_transcribers": {
+    "Currier": {
+      "n_tokens": 17204,
+      "n_unreadable_slot": 83,
+      "regular_pct": 82.684259,
+      "separable_pct": 13.316671,
+      "unstructured_pct": 3.99907,
+      "conform_pct": 96.00093
+    },
+    "Friedman": {
+      "n_tokens": 32913,
+      "n_unreadable_slot": 23,
+      "regular_pct": 83.468538,
+      "separable_pct": 12.602923,
+      "unstructured_pct": 3.928539,
+      "conform_pct": 96.071461
+    }
+  },
+  "groups": [
+    {
+      "group_type": "langue",
+      "group": "A",
+      "label": "A",
+      "n_pages": 114,
+      "n_tokens": 10927,
+      "n_unreadable_slot": 153,
+      "regular_pct": 80.323968,
+      "separable_pct": 14.578567,
+      "unstructured_pct": 5.097465,
+      "conform_pct": 94.902535,
+      "ci95_low": 94.338737,
+      "ci95_high": 95.347448,
+      "dossier_conform_pct": 91.5
+    },
+    {
+      "group_type": "langue",
+      "group": "B",
+      "label": "B",
+      "n_pages": 82,
+      "n_tokens": 22588,
+      "n_unreadable_slot": 209,
+      "regular_pct": 84.744112,
+      "separable_pct": 12.108199,
+      "unstructured_pct": 3.147689,
+      "conform_pct": 96.852311,
+      "ci95_low": 96.395682,
+      "ci95_high": 97.280936,
+      "dossier_conform_pct": 95.4
+    },
+    {
+      "group_type": "scribe",
+      "group": "1",
+      "label": "1",
+      "n_pages": 86,
+      "n_tokens": 7118,
+      "n_unreadable_slot": 92,
+      "regular_pct": 82.129812,
+      "separable_pct": 13.248103,
+      "unstructured_pct": 4.622085,
+      "conform_pct": 95.377915,
+      "ci95_low": 94.871656,
+      "ci95_high": 95.983335,
+      "dossier_conform_pct": 89.9
+    },
+    {
+      "group_type": "scribe",
+      "group": "2",
+      "label": "2",
+      "n_pages": 45,
+      "n_tokens": 9454,
+      "n_unreadable_slot": 92,
+      "regular_pct": 87.201185,
+      "separable_pct": 10.143854,
+      "unstructured_pct": 2.654961,
+      "conform_pct": 97.345039,
+      "ci95_low": 96.743608,
+      "ci95_high": 97.845847,
+      "dossier_conform_pct": 96.1
+    },
+    {
+      "group_type": "scribe",
+      "group": "3",
+      "label": "3",
+      "n_pages": 6,
+      "n_tokens": 1606,
+      "n_unreadable_slot": 18,
+      "regular_pct": 86.488169,
+      "separable_pct": 11.768369,
+      "unstructured_pct": 1.743462,
+      "conform_pct": 98.256538,
+      "ci95_low": 97.391035,
+      "ci95_high": 98.728137,
+      "dossier_conform_pct": null
+    },
+    {
+      "group_type": "scribe",
+      "group": "4",
+      "label": "4",
+      "n_pages": 8,
+      "n_tokens": 819,
+      "n_unreadable_slot": 20,
+      "regular_pct": 72.771673,
+      "separable_pct": 19.291819,
+      "unstructured_pct": 7.936508,
+      "conform_pct": 92.063492,
+      "ci95_low": 89.965536,
+      "ci95_high": 94.259891,
+      "dossier_conform_pct": null
+    },
+    {
+      "group_type": "scribe",
+      "group": "5",
+      "label": "5",
+      "n_pages": 6,
+      "n_tokens": 542,
+      "n_unreadable_slot": 4,
+      "regular_pct": 86.531365,
+      "separable_pct": 9.778598,
+      "unstructured_pct": 3.690037,
+      "conform_pct": 96.309963,
+      "ci95_low": 94.727341,
+      "ci95_high": 98.004371,
+      "dossier_conform_pct": null
+    },
+    {
+      "group_type": "scribe",
+      "group": "X",
+      "label": "X",
+      "n_pages": 6,
+      "n_tokens": 2715,
+      "n_unreadable_slot": 22,
+      "regular_pct": 82.173112,
+      "separable_pct": 14.622468,
+      "unstructured_pct": 3.20442,
+      "conform_pct": 96.79558,
+      "ci95_low": 96.283186,
+      "ci95_high": 97.419589,
+      "dossier_conform_pct": null
+    },
+    {
+      "group_type": "scribe",
+      "group": "Y",
+      "label": "Y",
+      "n_pages": 2,
+      "n_tokens": 753,
+      "n_unreadable_slot": 7,
+      "regular_pct": 81.806109,
+      "separable_pct": 13.280212,
+      "unstructured_pct": 4.913679,
+      "conform_pct": 95.086321,
+      "ci95_low": 94.270833,
+      "ci95_high": 95.934959,
+      "dossier_conform_pct": null
+    },
+    {
+      "group_type": "section",
+      "group": "B",
+      "label": "biologique",
+      "n_pages": 20,
+      "n_tokens": 6727,
+      "n_unreadable_slot": 46,
+      "regular_pct": 89.861751,
+      "separable_pct": 8.398989,
+      "unstructured_pct": 1.73926,
+      "conform_pct": 98.26074,
+      "ci95_low": 97.988225,
+      "ci95_high": 98.625951,
+      "dossier_conform_pct": 97.7
+    },
+    {
+      "group_type": "section",
+      "group": "C",
+      "label": "cosmologie",
+      "n_pages": 9,
+      "n_tokens": 1493,
+      "n_unreadable_slot": 21,
+      "regular_pct": 85.465506,
+      "separable_pct": 12.056263,
+      "unstructured_pct": 2.478232,
+      "conform_pct": 97.521768,
+      "ci95_low": 95.441279,
+      "ci95_high": 98.517116,
+      "dossier_conform_pct": null
+    },
+    {
+      "group_type": "section",
+      "group": "H",
+      "label": "herbier",
+      "n_pages": 128,
+      "n_tokens": 11176,
+      "n_unreadable_slot": 165,
+      "regular_pct": 81.093414,
+      "separable_pct": 13.886901,
+      "unstructured_pct": 5.019685,
+      "conform_pct": 94.980315,
+      "ci95_low": 94.412618,
+      "ci95_high": 95.471078,
+      "dossier_conform_pct": 90.5
+    },
+    {
+      "group_type": "section",
+      "group": "P",
+      "label": "pharmacie",
+      "n_pages": 16,
+      "n_tokens": 2252,
+      "n_unreadable_slot": 29,
+      "regular_pct": 81.793961,
+      "separable_pct": 13.010657,
+      "unstructured_pct": 5.195382,
+      "conform_pct": 94.804618,
+      "ci95_low": 93.112358,
+      "ci95_high": 96.296415,
+      "dossier_conform_pct": null
+    },
+    {
+      "group_type": "section",
+      "group": "S",
+      "label": "étoiles",
+      "n_pages": 23,
+      "n_tokens": 10585,
+      "n_unreadable_slot": 88,
+      "regular_pct": 82.607463,
+      "separable_pct": 13.745867,
+      "unstructured_pct": 3.64667,
+      "conform_pct": 96.35333,
+      "ci95_low": 95.754236,
+      "ci95_high": 96.980859,
+      "dossier_conform_pct": null
+    },
+    {
+      "group_type": "section",
+      "group": "T",
+      "label": "texte seul",
+      "n_pages": 5,
+      "n_tokens": 1539,
+      "n_unreadable_slot": 23,
+      "regular_pct": 73.94412,
+      "separable_pct": 21.57245,
+      "unstructured_pct": 4.483431,
+      "conform_pct": 95.516569,
+      "ci95_low": 94.063419,
+      "ci95_high": 97.25029,
+      "dossier_conform_pct": null
+    }
+  ],
+  "nulls": {
+    "shuffled_within_word": {
+      "n_tokens": 34032,
+      "regular_pct": 23.736483,
+      "conform_pct": 45.495416
+    },
+    "random_iid_glyphs": {
+      "n_tokens": 34032,
+      "regular_pct": 18.967442,
+      "conform_pct": 38.760578
+    }
+  },
+  "witnesses": {
+    "positive_synthetic_slot_grammar": {
+      "n_tokens": 34032,
+      "regular_pct": 100.0,
+      "conform_pct": 100.0
+    },
+    "positive_synthetic_shuffled": {
+      "n_tokens": 34032,
+      "regular_pct": 27.521157,
+      "conform_pct": 47.249647
+    }
+  },
+  "naibbe_cipher": {
+    "n_tokens": 34315,
+    "n_unreadable_slot": 95,
+    "regular_pct": 93.513041,
+    "separable_pct": 4.403322,
+    "unstructured_pct": 2.083637,
+    "conform_pct": 97.916363
+  },
+  "precedence": [
+    {
+      "corpus": "voynich",
+      "n_tokens": 34410,
+      "precedence_index": 0.876195,
+      "shuffled_null": 0.509011,
+      "excess_over_null": 0.367185
+    },
+    {
+      "corpus": "latin",
+      "n_tokens": 34410,
+      "precedence_index": 0.655789,
+      "shuffled_null": 0.506943,
+      "excess_over_null": 0.148846
+    },
+    {
+      "corpus": "naibbe",
+      "n_tokens": 34410,
+      "precedence_index": 0.89217,
+      "shuffled_null": 0.508269,
+      "excess_over_null": 0.383901
+    },
+    {
+      "corpus": "italien",
+      "n_tokens": 34410,
+      "precedence_index": 0.672757,
+      "shuffled_null": 0.508955,
+      "excess_over_null": 0.163802
+    },
+    {
+      "corpus": "allemand",
+      "n_tokens": 34410,
+      "precedence_index": 0.702518,
+      "shuffled_null": 0.511255,
+      "excess_over_null": 0.191262
+    },
+    {
+      "corpus": "tchèque",
+      "n_tokens": 34410,
+      "precedence_index": 0.688229,
+      "shuffled_null": 0.515604,
+      "excess_over_null": 0.172625
+    }
+  ],
+  "dossier_comparison": [
+    {
+      "quantity": "conformes (REGULAR+SEPARABLE), % des mots",
+      "dossier": 94.0,
+      "pipeline": 96.138928
+    },
+    {
+      "quantity": "REGULAR %",
+      "dossier": 79.3,
+      "pipeline": 83.095322
+    },
+    {
+      "quantity": "SEPARABLE %",
+      "dossier": 14.7,
+      "pipeline": 13.043606
+    },
+    {
+      "quantity": "référence Zattera %",
+      "dossier": 97.0,
+      "pipeline": 96.138928
+    },
+    {
+      "quantity": "langue A",
+      "dossier": 91.5,
+      "pipeline": 94.902535
+    },
+    {
+      "quantity": "langue B",
+      "dossier": 95.4,
+      "pipeline": 96.852311
+    },
+    {
+      "quantity": "scribe 1",
+      "dossier": 89.9,
+      "pipeline": 95.377915
+    },
+    {
+      "quantity": "scribe 2",
+      "dossier": 96.1,
+      "pipeline": 97.345039
+    },
+    {
+      "quantity": "section B",
+      "dossier": 97.7,
+      "pipeline": 98.26074
+    },
+    {
+      "quantity": "section H",
+      "dossier": 90.5,
+      "pipeline": 94.980315
+    }
+  ]
+}

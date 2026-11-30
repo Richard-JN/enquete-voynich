@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "measure": "index",
+    "generated_utc": "2026-11-30T13:58:37+00:00",
+    "seed": 20261130,
+    "code_revision": "f3d9970"
+  },
+  "data_sources_hash_ok": {
+    "LSI_ivtff_0d.txt": true,
+    "PageHeader.java": true,
+    "SlotAlphabet.java": true,
+    "naibbe_tables.csv": true,
+    "caesar1.tess": true,
+    "caesar2.tess": true,
+    "caesar3.tess": true,
+    "caesar4.tess": true,
+    "caesar5.tess": true,
+    "caesar6.tess": true,
+    "caesar7.tess": true,
+    "it_50k.txt": true,
+    "de_50k.txt": true,
+    "cs_50k.txt": true
+  },
+  "measures": [
+    {
+      "id": "m1_slots",
+      "title": "Ordre quasi fixe des glyphes (alphabet à 12 cases de Zattera)",
+      "files": [
+        "m1_slots.json",
+        "m1_slots_groups.csv"
+      ],
+      "seconds": 12.5,
+      "dossier_comparison": [
+        {
+          "quantity": "conformes (REGULAR+SEPARABLE), % des mots",
+          "dossier": 94.0,
+          "pipeline": 96.138928
+        },
+        {
+          "quantity": "REGULAR %",
+          "dossier": 79.3,
+          "pipeline": 83.095322
+        },
+        {
+          "quantity": "SEPARABLE %",
+          "dossier": 14.7,
+          "pipeline": 13.043606
+        },
+        {
+          "quantity": "référence Zattera %",
+          "dossier": 97.0,
+          "pipeline": 96.138928
+        },
+        {
+          "quantity": "langue A",
+          "dossier": 91.5,
+          "pipeline": 94.902535
+        },
+        {
+          "quantity": "langue B",
+          "dossier": 95.4,
+          "pipeline": 96.852311
+        },
+        {
+          "quantity": "scribe 1",
+          "dossier": 89.9,
+          "pipeline": 95.377915
+        },
+        {
+          "quantity": "scribe 2",
+          "dossier": 96.1,
+          "pipeline": 97.345039
+        },
+        {
+          "quantity": "section B",
+          "dossier": 97.7,
+          "pipeline": 98.26074
+        },
+        {
+          "quantity": "section H",
+          "dossier": 90.5,
+          "pipeline": 94.980315
+        }
+      ]
+    }
+  ]
+}

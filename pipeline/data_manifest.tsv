@@ -1,0 +1,15 @@
+# fichier	sha256	url
+LSI_ivtff_0d.txt	ab6f89c1e33352c030e9c9a81ff494b1743e9af3a3a59b95e37c979e39267f21	https://raw.githubusercontent.com/mzattera/v4j/master/eclipse/io.github.mzattera.v4j/src/main/resources/Transcriptions/LSI_ivtff_0d.txt
+PageHeader.java	a8ab84be2f7101856575e08c4675f13f25a2bea9900629214b387b69b094b126	https://raw.githubusercontent.com/mzattera/v4j/master/eclipse/io.github.mzattera.v4j/src/main/java/io/github/mzattera/v4j/text/ivtff/PageHeader.java
+SlotAlphabet.java	27042a6e396afc357fa9d121f9e6e995c0f50a74fa9128ac684d8dfe0663a9e1	https://raw.githubusercontent.com/mzattera/v4j/master/eclipse/io.github.mzattera.v4j/src/main/java/io/github/mzattera/v4j/text/alphabet/SlotAlphabet.java
+naibbe_tables.csv	4e7cfd54b7ec66515d39a51e11ec97e8e19b643b0b189124eebc3982e707dcec	https://raw.githubusercontent.com/greshko/naibbe-cipher/main/references/naibbe_tables.csv
+caesar1.tess	18a55ce454c3990efc0d103c5cca3c93dab00b496a5a4a0078a0b37955b3183d	https://raw.githubusercontent.com/cltk/lat_text_tesserae/master/texts/caesar.de_bello_gallico.part.1.tess
+caesar2.tess	1ab5b11185703aea048177f5af1b4e1d88109ca8c5d54b2d8e24470f0768a2fd	https://raw.githubusercontent.com/cltk/lat_text_tesserae/master/texts/caesar.de_bello_gallico.part.2.tess
+caesar3.tess	9c5ec2ec362e958e3db2a6fe33775ed99002e6d31dbe7bc95387cf2862936720	https://raw.githubusercontent.com/cltk/lat_text_tesserae/master/texts/caesar.de_bello_gallico.part.3.tess
+caesar4.tess	cea40e5b80edfc03af3d3c5623645ae95d619b6746d914efc9c77e45aa81dd4c	https://raw.githubusercontent.com/cltk/lat_text_tesserae/master/texts/caesar.de_bello_gallico.part.4.tess
+caesar5.tess	f16dab9cb9de704596b40f209f7a48ef6e893cd254e16c61c5d7cf59adb6db32	https://raw.githubusercontent.com/cltk/lat_text_tesserae/master/texts/caesar.de_bello_gallico.part.5.tess
+caesar6.tess	080997630e9acb639592cbecfb37a4e0c2e7470b62b1e6ba12d6d1fc68243d1c	https://raw.githubusercontent.com/cltk/lat_text_tesserae/master/texts/caesar.de_bello_gallico.part.6.tess
+caesar7.tess	41780473bbd13b8d84935bdb4116b66786d480393a09e49323cab1892d0d44d1	https://raw.githubusercontent.com/cltk/lat_text_tesserae/master/texts/caesar.de_bello_gallico.part.7.tess
+it_50k.txt	bb96cdcb56d28342c1e909db6b2525448b7767136b7e86a2ccc649a1be66fc19	https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/it/it_50k.txt
+de_50k.txt	d9e50546fd7e8b6fe6542a2b33c51d1331092b2a3916ec09f80d97856068705b	https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/de/de_50k.txt
+cs_50k.txt	1fb0576ef07cf5a543789d394cde1168573fc9e7adf427fd143249fd5547458d	https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/cs/cs_50k.txt
