@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "version": "2026-11-30",
+    "source": "Dossier de projet « Enquête Voynich » du 30 novembre 2026",
+    "statut": "Chiffres du dossier ; seront remplacés par les mesures reproduites (scripts du dépôt). Les résultats qui n'ont pas encore été soumis à la critique de la communauté ne sont pas présentés."
+  },
+  "signature": {
+    "mots_v101": 40701,
+    "mots_differents_v101": 9905,
+    "mots_paragraphe_eva": 36829,
+    "zipf": 0.995,
+    "entropie_conditionnelle": 2.59,
+    "entropie_langues": [
+      3.0,
+      3.3
+    ],
+    "longueur_moyenne": 4.0,
+    "variance_sur_moyenne": [
+      0.59,
+      0.66
+    ],
+    "ouverture_4": 0.99,
+    "fermeture_m": 0.99
+  },
+  "langues": [
+    {
+      "nom": "Voynich (glyphes)",
+      "longueur": 3.91,
+      "vm": 0.59,
+      "voynich": true
+    },
+    {
+      "nom": "Tchèque",
+      "longueur": 4.26,
+      "vm": 1.15
+    },
+    {
+      "nom": "Italien",
+      "longueur": 4.5,
+      "vm": 1.41
+    },
+    {
+      "nom": "Allemand",
+      "longueur": 4.58,
+      "vm": 1.1
+    },
+    {
+      "nom": "Mélange",
+      "detail": "latin, italien, allemand, bavarois",
+      "longueur": 5.1,
+      "vm": 1.66
+    },
+    {
+      "nom": "Alémanique",
+      "longueur": 5.13,
+      "vm": 2.41
+    },
+    {
+      "nom": "Bavarois",
+      "longueur": 5.15,
+      "vm": 2.37
+    },
+    {
+      "nom": "Latin",
+      "longueur": 6.14,
+      "vm": 1.39
+    }
+  ],
+  "ordre_glyphes": {
+    "reference_zattera": 97.0,
+    "global": {
+      "conformes": 79.3,
+      "coupes": 14.7,
+      "total": 94.0
+    },
+    "groupes": {
+      "Langue de Currier": [
+        {
+          "nom": "A",
+          "pct": 91.5
+        },
+        {
+          "nom": "B",
+          "pct": 95.4
+        }
+      ],
+      "Scribe": [
+        {
+          "nom": "Scribe 1",
+          "pct": 89.9
+        },
+        {
+          "nom": "Scribe 2",
+          "pct": 96.1
+        }
+      ],
+      "Section": [
+        {
+          "nom": "Herbier",
+          "pct": 90.5
+        },
+        {
+          "nom": "Biologique",
+          "pct": 97.7
+        }
+      ]
+    }
+  },
+  "regimes": {
+    "pages_A": 111,
+    "pages_B": 70,
+    "bien_classees": 181,
+    "total_pages": 193
+  },
+  "pistes": [
+    {
+      "n": 1,
+      "question": "Le texte a-t-il la signature d'une langue ?",
+      "resultat": "Zipf 0,995 ; entropie 2,59 bits ; longueurs très uniformes",
+      "verdict": "Langue au niveau du mot, pas du glyphe",
+      "type": "nuance"
+    },
+    {
+      "n": 2,
+      "question": "Un générateur sans sens peut-il imiter le texte ?",
+      "resultat": "Une grammaire à cases reproduit les trois mesures ; 94 % des mots suivent les 12 cases de Zattera",
+      "verdict": "Oui",
+      "type": "confirme"
+    },
+    {
+      "n": 3,
+      "question": "A et B sont-ils deux langues ?",
+      "resultat": "Même ordre de cases, mieux respecté en B (95 % contre 92 %)",
+      "verdict": "Deux réglages d'un procédé",
+      "type": "rejete"
+    },
+    {
+      "n": 4,
+      "question": "Une langue réelle convient-elle ?",
+      "resultat": "Latin, italien, allemand, tchèque, alémanique, bavarois, mélange : aucun n'a des mots aussi courts et uniformes",
+      "verdict": "Non",
+      "type": "rejete"
+    },
+    {
+      "n": 5,
+      "question": "Le chiffrement est-il constant ?",
+      "resultat": "Deux régimes séparables, état intermédiaire",
+      "verdict": "Non ; change par blocs",
+      "type": "rejete"
+    },
+    {
+      "n": 7,
+      "question": "Y a-t-il des caractères nuls ?",
+      "resultat": "Aucun glyphe vide ; quelques glyphes de structure (s, d)",
+      "verdict": "Non",
+      "type": "rejete"
+    },
+    {
+      "n": 9,
+      "question": "Un outil peut-il nommer la méthode ?",
+      "resultat": "Voynalyzer : 5 méthodes connues sur 5 reconnues ; aucune famille dominante pour le Voynich",
+      "verdict": "Outil de comparaison, pas d'oracle",
+      "type": "nuance"
+    }
+  ],
+  "limites": [
+    "La table des 12 cases a été reconstituée à la main sans l'image originale de Zattera : 94 % au lieu de 97 %.",
+    "Les langues de contrôle sont modernes (listes de fréquence) sauf le latin classique ; les dialectes viennent de Wikipédia, avec des graphies phonétiques qui allongent les mots.",
+    "Notre Naibbe est une réimplémentation sans le contrôle d'ambiguïté de l'original."
+  ],
+  "pistes_non_presentees": 3
+}

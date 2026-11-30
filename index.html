@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Enquête Voynich</title>
+<meta name="description" content="Ce que des mesures reproductibles disent du texte du manuscrit de Voynich, et ce qu'elles laissent ouvert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : rapport de recherche à lire et à montrer
+   IDEA une planche scientifique : figures avec appels, encre noire, deux encres de couleur
+   PICTURE nuage des langues (longueur × dispersion des mots) où le Voynich est seul dans son coin
+   COLOUR blanc, encre #10131a, carmin = Voynich, bleu de Prusse = références
+   TYPE Literata (titres, chiffres) + Inter (texte, étiquettes)
+   LAYOUT laptop : titre et conclusion à gauche, chiffres clés à droite, figure pleine largeur dessous ; téléphone : empilé */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#555b66,#9aa1ad);
+--rule:light-dark(#d9dce1,#2a2f38);--panel:light-dark(#f4f5f7,#161a21);
+--vo:light-dark(#c1121f,#ef5a63);--ref:light-dark(#0b4f8a,#5ea4e6);--refs:light-dark(#9fb8d0,#35577a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--rule)}
+.band:first-of-type{border-top:0}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3,.num{font-family:Literata,Georgia,serif;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:clamp(32px,4.6vw,52px);font-weight:700;margin:0 0 16px}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin:0 0 10px}
+h3{font-size:19px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+a{color:var(--ref)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;border-left:3px solid var(--vo);padding-left:20px}
+.kpi .num{font-size:clamp(28px,3.4vw,40px);font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .num small{font-size:.5em;color:var(--mute);font-weight:400}
+.kpi div:last-child{font-size:14px;color:var(--mute);line-height:1.4}
+.fig{position:relative;min-height:380px;margin-top:24px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:14px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .ax{fill:var(--mute);font-size:13px}
+.cap{font-size:14px;color:var(--mute);margin-top:8px;max-width:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:18px 20px}
+.panel.vo{border-top:3px solid var(--vo)}.panel.ref{border-top:3px solid var(--ref)}
+.panel ul{margin:8px 0 0;padding-left:18px}.panel li{margin-bottom:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.tabs button{font:500 14px Inter,sans-serif;padding:9px 14px;min-height:40px;border-radius:20px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button:hover{border-color:var(--ref)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--ref);outline-offset:2px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:15px}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{position:relative;height:22px;border-bottom:1px solid var(--rule)}
+.bar{position:absolute;left:0;top:3px;bottom:3px;border-radius:0 4px 4px 0;background:var(--ref);transition:width .5s ease}
+.bar.vo{background:var(--vo)}
+.mark{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}
+.mark span{position:absolute;top:-20px;left:4px;font-size:12px;white-space:nowrap;color:var(--mute)}
+.db{position:relative;height:26px}
+.db .ln{position:absolute;top:12px;height:2px;background:var(--rule)}
+.db .dot{position:absolute;top:6px;width:14px;height:14px;border-radius:50%;margin-left:-7px;border:2px solid var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin:4px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.big{font-family:Literata,serif;font-size:clamp(40px,6vw,64px);font-weight:600;line-height:1;color:var(--vo);font-variant-numeric:tabular-nums}
+.journal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{border:1px solid var(--rule);border-radius:6px;padding:16px 18px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.card .n{font-family:Literata,serif;font-size:15px;color:var(--mute)}
+.card .q{font-weight:600}
+.card .r{font-size:14px;color:var(--mute)}
+.verdict{margin-top:auto;padding-top:8px;font-size:15px;display:flex;gap:8px;align-items:baseline}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;border:1px solid}
+.t-rejete{color:var(--vo);border-color:var(--vo)}
+.t-confirme{color:var(--ref);border-color:var(--ref)}
+.t-nuance{color:var(--mute);border-color:var(--mute)}
+.correction{border-left:3px solid var(--vo);padding:4px 0 4px 18px;margin-top:22px}
+details{border-top:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px}
+details ul{margin:12px 0 0;padding-left:20px}details li{margin-bottom:8px;max-width:75ch}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .12s}
+.sheet{display:flex;gap:4px;align-items:flex-end;margin:12px 0 4px}
+.sheet div{flex:1;height:44px;border:1.5px solid var(--ref);border-radius:2px;display:grid;place-items:center;font-size:12px;color:var(--mute)}
+.sheet .on{border-color:var(--vo);background:color-mix(in srgb,var(--vo) 12%,transparent);color:var(--ink)}
+footer{font-size:14px;color:var(--mute)}
+code{font-size:.9em}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:6.5em minmax(0,1fr) 3.6em;font-size:14px}.fig{min-height:320px}.kpis{padding-left:14px}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="in">
+  <div class="top">
+    <div>
+      <p class="mute small">Enquête Voynich · Beinecke MS 408 · état au <span id="maj">30 novembre 2026</span></p>
+      <h1>Le texte du Voynich suit des règles de fabrication, pas celles d'une langue</h1>
+      <p>Ses mots sont trop courts et trop réguliers pour aucune des langues testées, et leurs glyphes suivent un ordre quasi fixe. Les deux « langues » de Currier, A et B, respectent le même ordre : ce sont deux réglages d'un même procédé. Ce projet ne déchiffre rien : il mesure, pour trier les hypothèses.</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="fig" id="f-langues" role="img" aria-label="Longueur moyenne des mots et dispersion des longueurs, Voynich contre langues de contrôle"><svg></svg><div class="tip"></div></div>
+  <p class="cap">Chaque point est une langue de contrôle ; l'axe vertical mesure la dispersion des longueurs de mots (variance divisée par la moyenne). Toutes les langues sont au-dessus de 1, le Voynich est seul en dessous. Survolez un point pour ses valeurs.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>La question ouverte : chiffre ou charabia bien réglé ?</h2>
+  <p>Aucun test fait à date ne tranche entre les deux. Les deux hypothèses produisent un texte à règles ; seule l'une porte un sens.</p>
+  <div class="three" style="margin-top:18px">
+    <div class="panel ref"><h3>Un chiffre qui cache un texte</h3><p class="small">Un procédé manuel (tables, dés, cartes, comme le chiffre Naibbe) transforme un texte clair en glyphes. Le sens survit, la forme de la langue disparaît.</p><ul class="small"><li>Naibbe reproduit déjà la langue B</li><li>Il reproduit moins bien la langue A</li></ul></div>
+    <div class="panel vo"><h3>Un charabia produit avec soin</h3><p class="small">Une grammaire à cases fabrique des mots plausibles sans rien coder. Le texte imite une langue sans en porter une.</p><ul class="small"><li>Reproduit les trois mesures de signature</li><li>94 % des mots tiennent dans 12 cases</li></ul></div>
+    <div class="panel"><h3>Le test qui peut trancher</h3><p class="small">Les étiquettes près des plantes, étoiles et bocaux reviennent-elles dans le texte de leur propre feuille plus souvent qu'ailleurs ? Si oui, ce serait un indice que les mots désignent quelque chose.</p><p class="small mute">Contrôle prévu : feuilles tirées au hasard, même scribe et même langue.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div>
+    <h2>94 % des mots suivent le même ordre de glyphes</h2>
+    <p>Dans l'alphabet à 12 cases de Zattera, chaque glyphe a sa place dans le mot. 79,3 % des mots s'y conforment tels quels, 14,7 % une fois coupés en deux. Le respect est plus strict en langue B, chez le scribe 2 et dans la section biologique : A et B suivent le même ordre, avec plus ou moins de rigueur.</p>
+    <p class="small mute">Notre table a été reconstituée à la main : 94 % contre 97 % pour Zattera. Atteindre 97 % validerait la reconstruction.</p>
+  </div>
+  <div>
+    <div class="tabs" id="tabs-ordre" role="group" aria-label="Regrouper par"></div>
+    <div class="rows" id="r-ordre"></div>
+    <p class="cap">Échelle de 80 à 100 %. Le trait pointillé marque la référence de Zattera.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Journal des pistes</h2>
+  <p>Chaque hypothèse est formulée pour pouvoir échouer, testée contre un modèle nul et des langues de contrôle, puis gardée ou écartée.</p>
+  <p class="small mute" id="attente"></p>
+  <div class="tabs" id="tabs-journal" role="group" aria-label="Filtrer les pistes"></div>
+  <div class="journal" id="journal"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Méthode, limites et sources</h2>
+  <details><summary>Limites connues</summary><ul id="limites"></ul></details>
+  <details><summary>Méthode</summary><ul>
+    <li>Chaque détecteur est validé sur un témoin dont on connaît la réponse (par exemple un caractère nul planté dans du latin : classé 1er sur 20).</li>
+    <li>Chaque résultat est comparé à un modèle nul (ordre mélangé, texte aléatoire) et à des langues de contrôle, à méthode et taille d'échantillon égales.</li>
+    <li>Transcription principale : EVA Landini-Stolfi, transcripteur Takahashi ; résultats importants vérifiés sur une autre transcription.</li>
+    <li>Un résultat publié est reproduit avant qu'on construise dessus (Zattera, Naibbe).</li>
+  </ul></details>
+  <details><summary>Sources</summary><ul>
+    <li><a href="https://mzattera.github.io/v4j/005/">Zattera, Slots and a New Alphabet</a> et <a href="https://github.com/mzattera/v4j">dépôt v4j</a></li>
+    <li><a href="https://doi.org/10.1080/01611194.2025.2566408">Greshko, The Naibbe cipher, Cryptologia (2025)</a> et <a href="https://github.com/greshko/naibbe-cipher">code</a></li>
+    <li><a href="https://arxiv.org/pdf/2608.17096">Rozanova et Temerev, A Glyph Is Not a Letter (2026)</a></li>
+    <li><a href="https://ceur-ws.org/Vol-3313/paper9.pdf">Lindemann, Crux of the MATTR (2022)</a></li>
+    <li><a href="https://manuscriptroadtrip.wordpress.com/author/lisafdavis/">Lisa Fagin Davis, Manuscript Road Trip</a></li>
+    <li><a href="https://github.com/musyoku/voynich-transcription">Transcription v101</a>, <a href="https://github.com/cltk/lat_text_tesserae">textes latins cltk</a>, <a href="https://github.com/hermitdave/FrequencyWords">listes de fréquence</a>, <a href="https://github.com/mainlp/dialect-BLI">dialectes alpins</a></li>
+  </ul></details>
+  <footer style="margin-top:20px"><p id="meta"></p></footer>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr=(x,d=1)=>Number(x).toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+function render(D){
+  const S=D.signature;
+  $('#kpis').innerHTML=[
+    [S.mots_v101.toLocaleString('fr-FR'),'mots dans le manuscrit, dont '+S.mots_differents_v101.toLocaleString('fr-FR')+' différents'],
+    [fr(D.ordre_glyphes.global.total,0)+'<small> %</small>','des mots suivent l\'ordre des 12 cases'],
+    [fr(S.entropie_conditionnelle,2)+'<small> bits</small>','d\'entropie des glyphes, contre '+fr(S.entropie_langues[0])+' à '+fr(S.entropie_langues[1])+' pour les langues'],
+    [fr(S.zipf,3),'de pente de Zipf : au niveau du mot, le texte a la forme d\'une langue']
+  ].map(([n,t])=>`<div class="kpi"><div class="num">${n}</div><div>${esc(t)}</div></div>`).join('');
+
+  // nuage des langues
+  const box=$('#f-langues'),svg=box.querySelector('svg'),tip=box.querySelector('.tip'),L=D.langues;
+  const draw=()=>{
+    const W=box.clientWidth,H=box.clientHeight,m={l:46,r:W<520?20:120,t:16,b:44};
+    const x=v=>m.l+(v-3.5)/(6.5-3.5)*(W-m.l-m.r),y=v=>H-m.b-(v/2.6)*(H-m.t-m.b);
+    let g='';
+    for(let v=0;v<=2.5;v+=0.5)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text class="ax" x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${fr(v)}</text>`;
+    for(let v=4;v<=6;v+=W<520?1:0.5)g+=`<text class="ax" x="${x(v)}" y="${H-m.b+20}" text-anchor="middle">${fr(v)}</text>`;
+    g+=`<text class="ax" x="${(m.l+W-m.r)/2}" y="${H-6}" text-anchor="middle">Longueur moyenne des mots (lettres ou glyphes)</text>`;
+    g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(1)}" y2="${y(1)}" stroke="var(--ink)" stroke-dasharray="5 4"/><text class="ax" x="${m.l+6}" y="${y(1)+18}">variance = moyenne</text>`;
+    g+=`<text class="ax" x="${m.l+4}" y="${m.t+2}">Variance / moyenne</text>`;
+    L.forEach((d,i)=>{
+      const cx=x(d.longueur),cy=y(d.vm),v=d.voynich;
+      const left=cx>W-m.r-60||d.nom==='Bavarois'||d.nom==='Tchèque';
+      const dy=d.nom==='Alémanique'?-12:d.nom==='Bavarois'?18:d.nom==='Tchèque'?-10:5;
+      const short=d.nom;
+      g+=`<circle data-i="${i}" cx="${cx}" cy="${cy}" r="${v?10:7}" fill="${v?'var(--vo)':'var(--ref)'}" stroke="var(--bg)" stroke-width="2"/>`;
+      g+=`<text x="${cx+(left?-14:14)}" y="${cy+dy}" text-anchor="${left?'end':'start'}" style="${v?'font-weight:600;fill:var(--vo)':''}">${esc(short)}</text>`;
+      g+=`<circle data-i="${i}" cx="${cx}" cy="${cy}" r="20" fill="transparent" style="cursor:pointer"/>`;
+    });
+    const vy=L.find(d=>d.voynich);
+    if(vy&&W>=520)g+=`<text x="${x(vy.longueur)+14}" y="${y(vy.vm)+26}" class="ax">mots plus réguliers qu'aucune langue</text>`;
+    svg.innerHTML=g;
+  };
+  svg.addEventListener('pointermove',e=>{
+    const i=e.target.dataset&&e.target.dataset.i;
+    if(i===undefined){tip.style.opacity=0;return}
+    const d=L[i],c=e.target;
+    tip.innerHTML=`<strong>${esc(d.nom)}</strong>${d.detail?' ('+esc(d.detail)+')':''}<br>longueur ${fr(d.longueur,2)} · variance/moyenne ${fr(d.vm,2)}`;
+    tip.style.left=c.getAttribute('cx')+'px';tip.style.top=c.getAttribute('cy')+'px';tip.style.opacity=1;
+  });
+  svg.addEventListener('pointerleave',()=>tip.style.opacity=0);
+  const roL=new ResizeObserver(draw);roL.observe(box);
+
+  // ordre des glyphes
+  const O=D.ordre_glyphes,keys=Object.keys(O.groupes);let cur=keys[0];
+  const pos=v=>Math.max(0,(v-80)/20*100);
+  const drawOrdre=()=>{
+    $('#tabs-ordre').innerHTML=keys.map(k=>`<button type="button" aria-pressed="${k===cur}" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+    const rows=[{nom:'Ensemble',pct:O.global.total,all:1}].concat(O.groupes[cur]);
+    $('#r-ordre').innerHTML=rows.map((r,j)=>`<div class="row"><span>${esc(r.nom)}</span><div class="track"><div class="bar ${r.all?'vo':''}" style="width:${pos(r.pct)}%"></div>${j===0?`<div class="mark" style="left:${pos(O.reference_zattera)}%"><span>Zattera ${fr(O.reference_zattera,0)} %</span></div>`:`<div class="mark" style="left:${pos(O.reference_zattera)}%"></div>`}</div><span class="v">${fr(r.pct)} %</span></div>`).join('');
+  };
+  $('#tabs-ordre').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){cur=k;drawOrdre()}});
+  drawOrdre();
+
+  // journal
+  const P=D.pistes,F=[['tout','Toutes'],['rejete','Hypothèse écartée'],['confirme','Hypothèse retenue'],['nuance','Résultat nuancé']];let f='tout';
+  const lab={rejete:'écartée',confirme:'retenue',nuance:'nuancé'};
+  const drawJ=()=>{
+    $('#tabs-journal').innerHTML=F.map(([k,t])=>`<button type="button" aria-pressed="${k===f}" data-f="${k}">${t} (${k==='tout'?P.length:P.filter(p=>p.type===k).length})</button>`).join('');
+    $('#journal').innerHTML=P.filter(p=>f==='tout'||p.type===f).map(p=>`<article class="card"><span class="n">Piste ${p.n}</span><span class="q">${esc(p.question)}</span><span class="r">${esc(p.resultat)}</span><div class="verdict"><span class="tag t-${esc(p.type)}">${esc(lab[p.type]||p.type)}</span><span>${esc(p.verdict)}</span></div></article>`).join('');
+  };
+  $('#tabs-journal').addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.f;if(k){f=k;drawJ()}});
+  drawJ();
+
+  if(D.pistes_non_presentees)$('#attente').textContent=`${D.pistes_non_presentees} autres pistes seront ajoutées après relecture par la communauté.`;
+  $('#limites').innerHTML=D.limites.map(l=>`<li>${esc(l)}</li>`).join('');
+  $('#meta').textContent=`Données : ${D.meta.source}. ${D.meta.statut} Fichier : data/resultats.json.`;
+}
+
+fetch('data/resultats.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(render)
+.catch(e=>{document.querySelector('#kpis').textContent='Impossible de charger data/resultats.json ('+e.message+').'});
+}
+</script>
+</body>
+</html>
